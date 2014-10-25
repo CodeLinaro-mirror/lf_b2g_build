@@ -282,3 +282,4 @@ fi
 
 # Don't build sources.xml
 export DISABLE_SOURCES_XML=true
+export LEGACY_USE_JAVA6=true
