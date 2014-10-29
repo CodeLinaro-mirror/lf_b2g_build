@@ -101,6 +101,9 @@ __patch_tree()
                    git branch b2g_autogen_ephemeral_branch && \
                    git checkout b2g_autogen_ephemeral_branch \
                  )
+               if [[ -d .git/rebase-apply ]]; then
+                 git am --abort
+               fi
             else
                read -p "Project $1 is not managed by git. Modify anyway?  [y/N] "
                if [[ ${REPLY} != "y" ]]; then
