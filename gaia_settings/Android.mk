@@ -35,7 +35,7 @@ $(GAIA_DISTRIBUTION_DIR)/partner-prefs.js: \
     $(EXTRA_PARTNER_PREFS_FILE)
 	mkdir -p $(@D)
 	cp $< $@
-	cat $(EXTRA_PARTNER_PREFS_FILE) >> $@
+	$(and $(EXTRA_PARTNER_PREFS_FILE),cat $(EXTRA_PARTNER_PREFS_FILE) >> $@)
 
 $(GAIA_DISTRIBUTION_DIR)/.exist: $(GAIA_DISTRIBUTION_DIR)/camera.json
 $(GAIA_DISTRIBUTION_DIR)/camera.json: \
