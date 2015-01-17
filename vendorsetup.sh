@@ -89,7 +89,7 @@ __abandon_tree()
      if [[ -f out/lastpatch.projects ]]; then
        local projects=$(cat out/lastpatch.projects)
      else
-       local projects=$(repo forall -c 'echo $REPO_PATH')
+       local projects=$(repo forall -c pwd)
      fi
 
      for p in $projects; do
