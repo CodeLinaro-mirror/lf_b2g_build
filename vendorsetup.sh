@@ -107,6 +107,16 @@ __patch_tree()
       cd $(gettop)
       local TREE_ID=${B2G_TREE_ID:-$(${B2G_TREEID_SH})}
 
+      if [[ $(pwd) =~ .*\-L.* ]]; then
+        echo
+        echo "ERROR: Build root contains '-L': $(pwd)"
+        echo "       Some versions of gecko are known to fail to build when"
+        echo "       this character sequence is present.  Please relocate the"
+        echo "       source tree to continue."
+        echo
+        exit 1
+      fi
+
       echo "Tree IDs: ${TREE_ID}"
       echo "Patch directories: "
       for d in ${B2G_PATCH_DIRS}; do
