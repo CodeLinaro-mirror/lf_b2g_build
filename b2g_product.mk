@@ -65,6 +65,37 @@ CLEAR_XPCOM_VARS:=$(dir $(firstword $(MAKEFILE_LIST)))clear_xpcom_vars.mk
 BUILD_XPCOM:=$(dir $(firstword $(MAKEFILE_LIST)))xpcom.mk
 
 
+# Define JS_BINARY to enable minification of Gecko chrome javscript files
+#
+# JS_BINARY is used by the Gecko build system to verify that minified chrome
+# Javscript code is still correct.  Unfortunately the normal "js binary" is not
+# a part of the source tree and it would be undesirable to add it as a
+# dependency.  This block instead adapts the xpcshell Javscript runtime, used by
+# build Gaia, for this purpose.
+#
+export JS_BINARY=$(abspath out/js_binary.sh)
+ifeq ($(wildcard $(JS_BINARY)),)
+
+  XPCSHELL=$(shell $(MAKE) -s -C gaia xpcshell_sdk)
+  ifeq ($(wildcard $(XPCSHELL)),)
+    $(error Unabled to find xpcshell.  Best guess: $(XPCSHELL))
+  endif
+  RUN_MOZILLA=$(dir $(XPCSHELL))run-mozilla.sh
+  ifeq ($(wildcard $(RUN_MOZILLA)),)
+    $(error Unabled to find run-mozilla.sh.  Best guess: $(RUN_MOZILLA))
+  endif
+
+  # This specialized JS_BINARY is expected to receive three arguments:
+  #   1 - Validation script
+  #   2 - Javacript file 1
+  #   3 - Javacript file 2
+  $(shell mkdir -p $(dir $(JS_BINARY)))
+  $(shell echo '#!/bin/bash' >> $(JS_BINARY))
+  $(shell echo 'exec $(RUN_MOZILLA) $(XPCSHELL) -e "scriptArgs=[$$2, $$3];" -f $$1' >> $(JS_BINARY))
+  $(shell chmod +x $(JS_BINARY))
+endif
+
+
 # GAIA_DISTRIBUTION_DIR enables overrides for Gaia settings
 ifndef GAIA_DISTRIBUTION_DIR
 GAIA_DISTRIBUTION_DIR:=$(ANDROID_BUILD_TOP)/out/target/product/$(TARGET_PRODUCT)/gaia_distribution

@@ -312,6 +312,19 @@ rungdb()
    ( cd $(gettop)/device/qcom/b2g_common && ./run-gdb.sh $@ )
 }
 
+
+# Use a local B2G SDK if possible instead of downloading it
+if [[ -d prebuilts/b2g_sdk/$(uname)/.git ]]; then
+   export USE_LOCAL_XULRUNNER_SDK=1
+   export XULRUNNER_DIRECTORY="$(gettop)/prebuilts/b2g_sdk/$(uname)"
+else
+   echo =================================================================
+   echo Notice: Local B2G SDK was not found, fetching it now if necessary
+   echo =================================================================
+   make -s -C gaia b2g_sdk
+fi
+
+
 if [[ -z $1 ]]; then
    __patch_tree
 else
@@ -321,12 +334,6 @@ else
    np) echo "Skipping patch tree step...";;
    *) [[ -z "$PS1" ]] && __patch_tree || echo Error: Unknown command: $1
    esac
-fi
-
-# Use a local B2G SDK if present instead of downloading a new copy
-if [[ -d prebuilts/b2g_sdk/$(uname)/.git ]]; then
-   export USE_LOCAL_XULRUNNER_SDK=1
-   export XULRUNNER_DIRECTORY="$(gettop)/prebuilts/b2g_sdk/$(uname)"
 fi
 
 # Don't build sources.xml
