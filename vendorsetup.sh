@@ -269,6 +269,7 @@ __patch_tree()
                      *.patch)  am ${ROOT_DIR}/$P ;;
                      *.sh)     source ${ROOT_DIR}/$P ; commit $P ;;
                      *.sha1)   cherrypick ${ROOT_DIR}/$P ;;
+                     *)        echo ERROR: Unrecognized patch format ; exit 1 ;;
                      esac
                   done
                   popd > /dev/null
