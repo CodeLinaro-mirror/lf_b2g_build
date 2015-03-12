@@ -35,6 +35,7 @@ PRODUCT_PACKAGES := $(filter-out fakeappops rilproxy oom-msg-logger,$(PRODUCT_PA
 PRODUCT_PROPERTY_OVERRIDES += \
   ro.display.colorfill=1 \
   ro.moz.ril.emergency_by_default=true \
+  ro.moz.fm.noAnalog=true \
   ro.moz.bluetooth.backend=bluetoothd \
 
 ifneq ($(PLATFORM_SDK_VERSION), 15)
