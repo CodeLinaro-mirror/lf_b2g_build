@@ -1,0 +1,40 @@
+From a49c14cf336031e9a69f07a422cf19b906e61e58 Mon Sep 17 00:00:00 2001
+From: Michael Vines <mvines@codeaurora.org>
+Date: Wed, 18 Mar 2015 14:34:48 -0700
+Subject: [PATCH 1/4] Bug 1144512 - Add b2g build support for API level 22
+
+Change-Id: Ibd833ee7d74716d86d23a5b664a7e414211d18b7
+---
+ b2g/app/moz.build | 2 +-
+ configure.in      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/b2g/app/moz.build b/b2g/app/moz.build
+index c6736b3..1f95405 100644
+--- a/b2g/app/moz.build
++++ b/b2g/app/moz.build
+@@ -58,7 +58,7 @@ if CONFIG['MOZ_WIDGET_TOOLKIT'] == 'gonk':
+         'cutils',
+     ]
+     OS_LIBS += CONFIG['MOZ_ZLIB_LIBS']
+-    if CONFIG['ANDROID_VERSION'] in ('17', '18', '19', '21'):
++    if CONFIG['ANDROID_VERSION'] in ('17', '18', '19', '21', '22'):
+         OS_LIBS += [
+             'gui',
+             'suspend',
+diff --git a/configure.in b/configure.in
+index 72bff25..2250f4b 100644
+--- a/configure.in
++++ b/configure.in
+@@ -286,7 +286,7 @@ if test -n "$gonkdir" ; then
+         AC_DEFINE(MOZ_AUDIO_OFFLOAD)
+         MOZ_FMP4=1
+         ;;
+-    21)
++    21|22)
+         GONK_INCLUDES="-I$gonkdir/frameworks/native/include -I$gonkdir/frameworks/av/include -I$gonkdir/frameworks/av/include/media -I$gonkdir/frameworks/av/include/camera -I$gonkdir/frameworks/native/include/media/openmax -I$gonkdir/frameworks/av/media/libstagefright/include"
+         MOZ_AUDIO_OFFLOAD=1
+         MOZ_OMX_DECODER=1
+-- 
+1.8.2.1
+
