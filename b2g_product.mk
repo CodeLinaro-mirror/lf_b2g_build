@@ -37,6 +37,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
   ro.moz.ril.emergency_by_default=true \
   ro.moz.fm.noAnalog=true \
   ro.moz.bluetooth.backend=bluetoothd \
+  ro.tethering.ipv6=1
 
 ifneq ($(PLATFORM_SDK_VERSION), 15)
 PRODUCT_PROPERTY_OVERRIDES += ro.moz.devinputjack=1
