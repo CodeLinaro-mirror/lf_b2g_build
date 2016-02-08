@@ -141,23 +141,5 @@ GECKO_CONFIGURE_ARGS+=--enable-hardware-aec-ns
 # Disable Mozilla's RIL and Location modules
 GECKO_CONFIGURE_ARGS+=--disable-mozril-geoloc
 
-# Env variables used for Gaia multilocale support
-LOCALE_BASEDIR=$(abspath gaia-l10n)
-export LOCALES_FILE
-export LOCALE_BASEDIR
-export GAIA_DEFAULT_LOCALE
-
-# Env variables used for Gecko multilocale support
-L10NBASEDIR=$(abspath gecko-l10n)
-export MOZ_CHROME_MULTILOCALE
-export L10NBASEDIR
-
-# Add compare-locales to the PATH for Gecko multilocale
-#
-# TODO: This could be instead added in gonk-misc/Android.mk
-#       when the Gecko build is involved to limit the scope of
-#       the PATH changes
-PATH:=$(PATH):$(abspath compare-locales/scripts)
-PYTHONPATH:=$(PYTHONPATH):$(abspath compare-locales/lib)
 export PATH
 export PYTHONPATH
