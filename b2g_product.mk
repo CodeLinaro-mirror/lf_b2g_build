@@ -98,12 +98,6 @@ ifeq ($(wildcard $(JS_BINARY)),)
 endif
 
 
-# GAIA_DISTRIBUTION_DIR enables overrides for Gaia settings
-ifndef GAIA_DISTRIBUTION_DIR
-GAIA_DISTRIBUTION_DIR:=$(ANDROID_BUILD_TOP)/out/target/product/$(TARGET_PRODUCT)/gaia_distribution
-export GAIA_DISTRIBUTION_DIR
-endif
-
 #
 # Multilocale support.
 #
