@@ -27,6 +27,7 @@
 
 ENABLE_DEFAULT_BOOTANIMATION:=true
 ENABLE_LIBRECOVERY ?= true
+ENABLE_RADVD := true
 include gonk-misc/b2g.mk
 include external/moztt/fonts.mk
 TARGET_PROVIDES_INIT_RC :=
